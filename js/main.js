@@ -78,14 +78,15 @@ const servicios = [
     }
 ];
 
-// Ejercicio 1 y 2
+
+
 function crearTarjeta(servicio) {
     return `
         <article class="tarjeta">
             <img src="${servicio.imagen}" alt="${servicio.nombre}">
-            <h3>${___}</h3>
-            <p class="categoria">${___}</p>
-            <p>${___}</p>
+            <h3>${servicio.nombre}</h3>
+            <p class="categoria">${servicio.categoria}</p>
+            <p>${servicio.descripcion}</p>
             <p class="precio">$${servicio.precio.toLocaleString("es-AR")}</p>
             <a href="#turno">Reservar</a>
         </article>
@@ -95,5 +96,5 @@ function crearTarjeta(servicio) {
 const contenedor = document.getElementById("lista-servicios");
 
 servicios.forEach((servicio) => {
-    contenedor.innerHTML += ___;
+    contenedor.innerHTML += crearTarjeta(servicio);
 });
