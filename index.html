@@ -4,93 +4,156 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trenzas Manyi | Arte que realza tu belleza</title>
+    <link rel="icon" type="image/png" href="img/logo/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
-    
 </head>
 <body>
-<header>
-    <a href="#inicio">Trenzasmanyi</a>
-    
-    <nav>
-        
-       <a href="#inicio">Inicio</a>
-       <a href="#esencia">Esencia</a>
-       <a href="#servicios">Servicios</a>
-       <a href="#cuidados">Cuidados</a>
-       <a href="#turno">Reservar</a>
-       
-    </nav>
-</header>
-<main>
+    <header class="site-header">
+        <div class="contenedor header__inner">
+            <a href="#inicio" class="marca" aria-label="Inicio Trenzas Manyi">
+                <img src="img/logo/logo-principal.svg" alt="Logo Trenzas Manyi" class="marca__logo">
+            </a>
 
-    <section id="inicio">
-        
-        <h1>Poder, belleza y precisión en cada trenza</h1>
-    </section>
-    <section id="esencia">
-     
-        <h2> Nuestra esencia </h2>
-        <p>TrenzasManyi nació en Argentina en el año 2024 como un sueño impulsado por el amor, la fe y la dedicación.
-Mi misión es transformar el talento de mis manos en una corona que resalte la belleza única y fuerte que ya vive en ti. Cada trenza es una expresión de arte, paciencia y una conexión profunda con nuestra cultura.
-Gracias por ser parte de esta historia que apenas comienza.</p>
-    </section>
-    <section id="servicios">
-        
-        <h2>Servicios</h2>
-        <div id="lista-servicios"></div>
-    </section>
-    <section id="cuidados">
-        
-        <h2>¿Cómo cuidar tus trenzas en climas húmedos y calurosos?</h2>
-        <p>Para mantener tus trenzas prolijas, frescas y en buen estado durante más tiempo, es importante adaptar tu rutina de cuidado a las condiciones climáticas. La humedad puede favorecer la aparición del frizz, mientras que la exposición prolongada al sol puede resecar tanto el cabello natural como las extensiones.</p>
-<ol>
-    <li><strong>Controlá el frizz:</strong> Aplicá una pequeña cantidad de mousse fijador para mantener los cabellos sueltos en su lugar y conservar un acabado prolijo. Evitá utilizar productos en exceso para no dejar residuos ni apelmazar las trenzas.</li>
-    <li><strong>Hidratá el cuero cabelludo:</strong> Utilizá una bruma hidratante ligera o productos específicos para el cuero cabelludo. También podés incorporar unas gotas de aceite ligero, como jojoba, para ayudar a mantener la hidratación y aliviar la sensación de resequedad.</li>
-    <li><strong>Protegé tus trenzas del sol:</strong> Cuando estés al aire libre durante períodos prolongados, procurá proteger tu cabello con un pañuelo, sombrero o accesorio adecuado.</li>
-    <li><strong>Cuidalas mientras dormís:</strong> Utilizá un gorro o pañuelo de satén para reducir la fricción durante la noche. Esto ayuda a controlar el frizz, proteger las trenzas y conservar su apariencia por más tiempo.</li>
-</ol>
-        
-        <p> Consejo final: El cuidado diario es fundamental para prolongar la duración de tus trenzas. Con una rutina sencilla y los productos adecuados, podés mantenerlas lindas, prolijas y saludables durante más tiempo.</p>
-  
-     </section>
-    <section id="turno">
-        <h2>Solicita tu Turno ahora</h2>
-        <form id="formulario-contacto" >
-          <label for="nombre">Nombre</label>
-          <input type="text" id="nombre" name="nombre">
-          <label for="correo">Correo</label>
-          <input type="email" id="correo" name="correo">
-          
-            <label for="servicio">Servicio</label>
-            <select id="servicio" name="servicio">
-           <option value="">Elegí un servicio</option>
-           <option value="boxbraids">Boxbraids</option>
-           </select>
-           <label for="mensaje">Mensaje</label>
-           <textarea id="mensaje" name="mensaje"></textarea>
-           <button type="submit">Enviar</button>
-        
-        </form>
-    </section>
-</main>
-<footer>
+            <button type="button" id="btn-menu" class="btn-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-nav">
+                ☰
+            </button>
 
-<nav>
-       <a href="#inicio">Inicio</a></div> 
-       <a href="#esencia">Esencia</a>
-       <a href="#servicios">Servicios</a>
-       <a href="#cuidados">Cuidados</a>
-       <a href="#turno">Turno</a>
-      <a href="https://wa.me/5491171048640" target="_blank">WhatsApp</a>
-      <a href="https://www.instagram.com/trenzasmanyi" target="_blank">instagram</a>
-       
-    </nav>
-   <div><a href="#inicio">Volver arriba</a></div> 
-    <div>
-        © <span id="anio"></span> TrenzasManyi · Sitio creado por ManyiWebSoft
-    </div>
-   <a href="tel:+5491171048640">+54 9 11 7104 8640</a>
-</footer>
-<script src="js/main.js"></script>
+            <nav id="menu-nav" class="site-nav" aria-label="Navegación principal">
+                <a href="#inicio">Inicio</a>
+                <a href="#esencia">Esencia</a>
+                <a href="#servicios">Servicios</a>
+                <a href="#cuidados">Cuidados</a>
+                <a href="#clima">Clima</a>
+                <a href="#turno" class="nav-cta">Reservar</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="inicio" class="hero">
+            <div class="contenedor hero__grid">
+                <div class="hero__texto">
+                    <span class="badge">Tres de Febrero · @TrenzasManyi</span>
+                    <h1>Poder, belleza y precisión en cada trenza</h1>
+                    <p class="hero__bajada">Diseños personalizados, trenzas frontales, coronas, boxbraids y stands para eventos con atención dedicada.</p>
+                    <div class="hero__acciones">
+                        <a href="#turno" class="btn btn-primario">Reservar ahora</a>
+                        <a href="#servicios" class="btn btn-secundario">Ver servicios</a>
+                    </div>
+                </div>
+                <div class="hero__destacado">
+                    <img src="img/catalogo/photo-portada.webp" alt="Trenzas realizadas por Trenzas Manyi" class="hero__img">
+                </div>
+            </div>
+        </section>
+
+        <section id="esencia" class="seccion">
+            <div class="contenedor">
+                <span class="eyebrow">Identidad</span>
+                <h2>Nuestra esencia</h2>
+                <p class="texto-limite">TrenzasManyi nació en Argentina en el año 2024 como un sueño impulsado por el amor, la fe y la dedicación. Mi misión es transformar el talento de mis manos en una corona que resalte la belleza única y fuerte que ya vive en ti. Cada trenza es una expresión de arte, paciencia y una conexión profunda con nuestra cultura. Gracias por ser parte de esta historia que apenas comienza.</p>
+            </div>
+        </section>
+
+        <section id="servicios" class="seccion seccion--crema">
+            <div class="contenedor">
+                <span class="eyebrow">Catálogo</span>
+                <h2>Servicios</h2>
+                <div id="lista-servicios" class="grilla-servicios"></div>
+            </div>
+        </section>
+
+        <section id="cuidados" class="seccion">
+            <div class="contenedor">
+                <span class="eyebrow">Mantenimiento</span>
+                <h2>¿Cómo cuidar tus trenzas en climas húmedos y calurosos?</h2>
+                <p class="texto-limite">Para mantener tus trenzas prolijas, frescas y en buen estado durante más tiempo, es importante adaptar tu rutina de cuidado a las condiciones climáticas. La humedad puede favorecer la aparición del frizz, mientras que la exposición prolongada al sol puede resecar tanto el cabello natural como las extensiones.</p>
+                <ol class="lista-cuidados">
+                    <li><strong>Controlá el frizz:</strong> Aplicá una pequeña cantidad de mousse fijador para mantener los cabellos sueltos en su lugar y conservar un acabado prolijo. Evitá utilizar productos en exceso para no dejar residuos ni apelmazar las trenzas.</li>
+                    <li><strong>Hidratá el cuero cabelludo:</strong> Utilizá una bruma hidratante ligera o productos específicos para el cuero cabelludo. También podés incorporar unas gotas de aceite ligero, como jojoba, para ayudar a mantener la hidratación y aliviar la sensación de resequedad.</li>
+                    <li><strong>Protegé tus trenzas del sol:</strong> Cuando estés al aire libre durante períodos prolongados, procurá proteger tu cabello con un pañuelo, sombrero o accesorio adecuado.</li>
+                    <li><strong>Cuidalas mientras dormís:</strong> Utilizá un gorro o pañuelo de satén para reducir la fricción durante la noche. Esto ayuda a controlar el frizz, proteger las trenzas y conservar su apariencia por más tiempo.</li>
+                </ol>
+                <p class="nota-final"><strong>Consejo final:</strong> El cuidado diario es fundamental para prolongar la duración de tus trenzas. Con una rutina sencilla y los productos adecuados, podés mantenerlas lindas, prolijas y saludables durante más tiempo.</p>
+            </div>
+        </section>
+
+        <section id="clima" class="seccion seccion--lila">
+            <div class="contenedor">
+                <span class="eyebrow">Dato útil</span>
+                <h2>Clima en Tres de Febrero</h2>
+                <p id="estado-clima" class="estado-clima">Cargando clima...</p>
+                <div id="resultado-clima" class="tarjeta-clima"></div>
+            </div>
+        </section>
+
+        <section id="turno" class="seccion">
+            <div class="contenedor">
+                <span class="eyebrow">Agenda</span>
+                <h2>Solicita tu Turno ahora</h2>
+                <form id="formulario-contacto" class="formulario" novalidate>
+                    <div class="campo">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="correo">Correo</label>
+                        <input type="email" id="correo" name="correo" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="servicio">Servicio</label>
+                        <select id="servicio" name="servicio" required>
+                            <option value="">Elegí un servicio</option>
+                            <option value="boxbraids">Boxbraids</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" rows="4"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primario">Enviar</button>
+                    <p id="mensaje-form" class="mensaje-form" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="contenedor footer__contenido">
+            <div class="footer__marca">
+                <img src="img/logo/logo-secundario.png.png" alt="Logo secundario Trenzas Manyi" class="footer__logo">
+            </div>
+
+            <nav class="footer__nav" aria-label="Enlaces rápidos del pie de página">
+                <a href="#inicio">Inicio</a>
+                <a href="#esencia">Esencia</a>
+                <a href="#servicios">Servicios</a>
+                <a href="#cuidados">Cuidados</a>
+                <a href="#clima">Clima</a>
+                <a href="#turno">Turno</a>
+                <a href="https://wa.me/5491171048640" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a href="https://www.instagram.com/trenzasmanyi" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </nav>
+
+            <div class="footer__contacto">
+                <a href="tel:+5491171048640">+54 9 11 7104 8640</a>
+                <span>empresariaisa89@gmail.com</span>
+                <a href="#inicio" class="volver-arriba">Volver arriba</a>
+            </div>
+
+            <p class="footer__creditos">
+                © <span id="anio"></span> TrenzasManyi · Sitio creado por ManyiWebSoft
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
 </body>
 </html>
