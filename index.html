@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trenzas Manyi | Arte que realza tu belleza</title>
-    <link rel="icon" type="image/png" href="img/logo/favicon.png">
+    <meta name="description" content="Trenzas Manyi: trenzas frontales, coronas, boxbraids y stands para eventos en Tres de Febrero, Buenos Aires. Reservá tu turno online.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -27,6 +27,7 @@
                 <a href="#servicios">Servicios</a>
                 <a href="#cuidados">Cuidados</a>
                 <a href="#clima">Clima</a>
+                <a href="#personajes">Inspiración</a>
                 <a href="#turno" class="nav-cta">Reservar</a>
             </nav>
         </div>
@@ -90,6 +91,23 @@
             </div>
         </section>
 
+        <section id="personajes" class="seccion">
+            <div class="contenedor">
+                <span class="eyebrow">Inspiración</span>
+                <h2>Buscador de personajes</h2>
+                <p class="texto-limite">¿Tenés un personaje de Rick y Morty como referencia para tu peinado? Buscalo acá y mostranos la foto cuando reserves tu turno.</p>
+                <form id="form-busqueda" class="formulario formulario--busqueda">
+                    <div class="campo">
+                        <label for="busqueda">Nombre del personaje</label>
+                        <input type="text" id="busqueda" name="busqueda" placeholder="Ej: Rick, Morty, Summer">
+                    </div>
+                    <button type="submit" class="btn btn-primario">Buscar</button>
+                </form>
+                <p id="estado-personajes" class="estado-clima" role="status" aria-live="polite"></p>
+                <div id="lista-personajes" class="grilla-servicios"></div>
+            </div>
+        </section>
+
         <section id="turno" class="seccion">
             <div class="contenedor">
                 <span class="eyebrow">Agenda</span>
@@ -97,19 +115,18 @@
                 <form id="formulario-contacto" class="formulario" novalidate>
                     <div class="campo">
                         <label for="nombre">Nombre</label>
-                        <input type="text" id="nombre" name="nombre" required>
+                        <input type="text" id="nombre" name="nombre" autocomplete="name" required>
                     </div>
 
                     <div class="campo">
                         <label for="correo">Correo</label>
-                        <input type="email" id="correo" name="correo" required>
+                        <input type="email" id="correo" name="correo" autocomplete="email" required>
                     </div>
 
                     <div class="campo">
                         <label for="servicio">Servicio</label>
                         <select id="servicio" name="servicio" required>
                             <option value="">Elegí un servicio</option>
-                            <option value="boxbraids">Boxbraids</option>
                         </select>
                     </div>
 
@@ -127,9 +144,7 @@
 
     <footer class="site-footer">
         <div class="contenedor footer__contenido">
-            <div class="footer__marca">
-                <img src="img/logo/logo-secundario.png.png" alt="Logo secundario Trenzas Manyi" class="footer__logo">
-            </div>
+           
 
             <nav class="footer__nav" aria-label="Enlaces rápidos del pie de página">
                 <a href="#inicio">Inicio</a>
@@ -137,6 +152,7 @@
                 <a href="#servicios">Servicios</a>
                 <a href="#cuidados">Cuidados</a>
                 <a href="#clima">Clima</a>
+                <a href="#personajes">Inspiración</a>
                 <a href="#turno">Turno</a>
                 <a href="https://wa.me/5491171048640" target="_blank" rel="noopener noreferrer">WhatsApp</a>
                 <a href="https://www.instagram.com/trenzasmanyi" target="_blank" rel="noopener noreferrer">Instagram</a>

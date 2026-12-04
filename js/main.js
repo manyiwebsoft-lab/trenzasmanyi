@@ -1,4 +1,4 @@
-// 1. Datos del catálogo (array de objetos - Clase 6)
+// 1. Datos del catálogo 
 const servicios = [
     {
         id: 1,
@@ -50,7 +50,10 @@ const servicios = [
     }
 ];
 
-// 2. Funciones para crear tarjetas y cargar el selector (Clase 7 y Clase 8)
+// Número de WhatsApp del negocio (con código de país, sin + ni espacios)
+const WHATSAPP = "5491171048640";
+
+// 2. Funciones para crear tarjetas y cargar el selector 
 function crearTarjeta(servicio) {
     return `
         <article class="tarjeta">
@@ -85,7 +88,7 @@ function mostrarServicios() {
     contenedor.innerHTML = htmlTarjetas;
 }
 
-// 3. Año automático en el footer (Clase 8)
+// 3. Año automático en el footer 
 function actualizarAnio() {
     const spanAnio = document.getElementById("anio");
     if (spanAnio) {
@@ -93,7 +96,7 @@ function actualizarAnio() {
     }
 }
 
-// 4. Menú desplegable en pantallas chicas (Clase 8 y Clase 9)
+// 4. Menú desplegable en pantallas chicas 
 function configurarMenu() {
     const btnMenu = document.getElementById("btn-menu");
     const menuNav = document.getElementById("menu-nav");
@@ -116,9 +119,20 @@ function configurarMenu() {
     });
 }
 
-// 5. Validación del formulario con condicionales (Clase 9)
+// 5. Validación del formulario con condicionales y envío por WhatsApp
+// Nota: indexOf, lastIndexOf y encodeURIComponent son métodos nuevos: conviene repasarlos.
 function validarCorreo(correo) {
-    return correo.includes("@") && correo.includes(".");
+    const posArroba = correo.indexOf("@");
+    const posPunto = correo.lastIndexOf(".");
+
+    // La @ no puede ser el primer carácter, tiene que haber un punto después
+    // de la @ con letras en el medio, y el punto no puede ser el último.
+    return (
+        correo.indexOf(" ") === -1 &&
+        posArroba > 0 &&
+        posPunto > posArroba + 1 &&
+        posPunto < correo.length - 1
+    );
 }
 
 function configurarFormulario() {
@@ -147,13 +161,22 @@ function configurarFormulario() {
             return;
         }
 
-        const textoConsulta = mensaje !== "" ? ` Consulta: "${mensaje}".` : "";
-        mensajeForm.textContent = `Gracias ${nombre}, recibimos tu solicitud para "${servicio}".${textoConsulta}`;
+        // Armamos el texto y lo mandamos al WhatsApp del negocio
+        let texto = `Hola, soy ${nombre}. Quiero reservar: ${servicio}. Mi correo: ${correo}.`;
+        if (mensaje !== "") {
+            texto += ` Consulta: ${mensaje}`;
+        }
+
+        // encodeURIComponent convierte espacios y tildes para que viajen bien en la URL
+        const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
+        window.open(url, "_blank");
+
+        mensajeForm.textContent = `Gracias ${nombre}. Se abrió WhatsApp para que envíes tu solicitud de "${servicio}".`;
         formulario.reset();
     });
 }
 
-// 6. Consumo de API pública con fetch, async/await y try/catch (Clase B)
+// 6. Consumo de API pública con fetch, async/await y try/catch 
 function obtenerConsejoClima(humedad, lluvia) {
     if (lluvia > 0) {
         return "Hay lluvia en la zona: protegé tus trenzas con pañuelo o gorro y evitá dejarlas húmedas mucho tiempo.";
@@ -204,9 +227,94 @@ async function cargarClimaTresDeFebrero() {
     }
 }
 
+// 7. API de Rick and Morty: lista de resultados con tarjetas (fetch, async/await, for)
+const ESTADOS = { Alive: "Vivo", Dead: "Muerto", unknown: "Desconocido" };
+const MAX_PERSONAJES = 8;
+
+function crearTarjetaPersonaje(personaje) {
+    const estado = ESTADOS[personaje.status] || "Desconocido";
+
+    return `
+        <article class="tarjeta">
+            <img src="${personaje.image}" alt="${personaje.name}" loading="lazy">
+            <h3>${personaje.name}</h3>
+            <p class="categoria">${personaje.species} · ${estado}</p>
+            <p>Origen: ${personaje.origin.name}</p>
+        </article>
+    `;
+}
+
+function mostrarPersonajes(personajes) {
+    const contenedor = document.getElementById("lista-personajes");
+    let htmlTarjetas = "";
+
+    // Recorremos la lista de la API (máximo 8 tarjetas)
+    for (let i = 0; i < personajes.length && i < MAX_PERSONAJES; i++) {
+        htmlTarjetas += crearTarjetaPersonaje(personajes[i]);
+    }
+
+    contenedor.innerHTML = htmlTarjetas;
+}
+
+async function buscarPersonajes(nombre) {
+    const estado = document.getElementById("estado-personajes");
+    const contenedor = document.getElementById("lista-personajes");
+
+    if (!estado || !contenedor) {
+        return;
+    }
+
+    let url = "https://rickandmortyapi.com/api/character";
+    if (nombre !== "") {
+        url += `?name=${encodeURIComponent(nombre)}`;
+    }
+
+    estado.textContent = "Cargando personajes...";
+    contenedor.innerHTML = "";
+
+    try {
+        const response = await fetch(url);
+
+        // La API responde 404 cuando no hay personajes con ese nombre
+        if (response.status === 404) {
+            estado.textContent = "No encontramos personajes con ese nombre. Probá con otro.";
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+
+        const data = await response.json();
+        mostrarPersonajes(data.results);
+        estado.textContent = `Se encontraron ${data.info.count} personajes.`;
+    } catch (error) {
+        console.error(error);
+        estado.textContent = "No se pudieron cargar los personajes. Intentá de nuevo en unos minutos.";
+    }
+}
+
+function configurarBuscador() {
+    const form = document.getElementById("form-busqueda");
+    const input = document.getElementById("busqueda");
+
+    if (!form || !input) {
+        return;
+    }
+
+    form.addEventListener("submit", function(e) {
+        e.preventDefault();
+        buscarPersonajes(input.value.trim());
+    });
+
+    // Carga inicial: lista de personajes sin filtro
+    buscarPersonajes("");
+}
+
 // Inicialización
 mostrarServicios();
 actualizarAnio();
 configurarMenu();
 configurarFormulario();
 cargarClimaTresDeFebrero();
+configurarBuscador();
