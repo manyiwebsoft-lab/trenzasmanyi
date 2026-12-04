@@ -38,4 +38,4 @@ trenzasmanyi/
 ```
 
 ## Autor
-[TU NOMBRE] · ManyiWebSoft
+[Manyi Isabel Fonseca] · ManyiWebSoft
